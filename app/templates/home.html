@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Quản lý đề thi{% endblock %}
+{% block content %}
+<main class="container">
+  <section class="hero">
+    <div>
+      <h1>Hệ thống đề thi lấy Editor làm trung tâm</h1>
+      <p>Dán Word, nhập PDF/ảnh, chỉnh trong Document Mode rồi tách sang Question Mode.</p>
+    </div>
+    <a class="button primary" href="/editor/new">+ Tạo đề mới</a>
+  </section>
+
+  <section class="panel">
+    <h2>Danh sách đề</h2>
+    {% if exams %}
+      <div class="exam-list">
+      {% for exam in exams %}
+        <article class="exam-row">
+          <div>
+            <strong>{{ exam.title }}</strong>
+            <small>{{ exam.duration_minutes }} phút · {% if exam.published %}Đã phát hành{% else %}Bản nháp{% endif %}</small>
+          </div>
+          <div class="row-actions">
+            <a class="button" href="/editor/{{ exam.id }}">Biên tập</a>
+            {% if exam.published %}
+            <a class="button" href="/exam/{{ exam.id }}">Làm bài</a>
+            <a class="button" href="/submissions/{{ exam.id }}">Bài nộp</a>
+            {% endif %}
+          </div>
+        </article>
+      {% endfor %}
+      </div>
+    {% else %}
+      <p>Chưa có đề thi.</p>
+    {% endif %}
+  </section>
+</main>
+{% endblock %}

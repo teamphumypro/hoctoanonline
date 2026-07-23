@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}{{ exam.title }}{% endblock %}
+{% block content %}
+<script id="student-questions" type="application/json">{{ questions_json | safe }}</script>
+<script>window.EXAM_ID={{ exam.id }};</script>
+
+<main class="container student-shell">
+  <section class="panel exam-heading">
+    <h1>{{ exam.title }}</h1>
+    <p>{{ exam.description }}</p>
+    <div><strong>Thời gian:</strong> {{ exam.duration_minutes }} phút</div>
+  </section>
+
+  <section class="panel">
+    <label>Họ và tên học sinh</label>
+    <input id="student-name" placeholder="Nhập họ và tên">
+  </section>
+
+  <div id="student-question-list"></div>
+
+  <section class="panel submit-panel">
+    <button id="submit-exam" class="button primary">Nộp bài</button>
+    <div id="submit-result"></div>
+  </section>
+</main>
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Bài nộp{% endblock %}
+{% block content %}
+<main class="container">
+  <section class="hero">
+    <div>
+      <h1>Bài nộp: {{ exam.title }}</h1>
+      <p>Theo dõi điểm tự động và các câu cần chấm thủ công.</p>
+    </div>
+    <a class="button" href="/editor/{{ exam.id }}">Quay lại đề</a>
+  </section>
+
+  <section class="panel">
+    <table class="data-table">
+      <thead>
+        <tr><th>Học sinh</th><th>Điểm tự động</th><th>Thời gian nộp</th></tr>
+      </thead>
+      <tbody>
+      {% for row in submissions %}
+        <tr>
+          <td>{{ row.student_name }}</td>
+          <td>{{ row.score }}/{{ row.max_score }}</td>
+          <td>{{ row.submitted_at }}</td>
+        </tr>
+      {% else %}
+        <tr><td colspan="3">Chưa có bài nộp.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </section>
+</main>
+{% endblock %}

@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+{% block title %}Biên tập đề thi{% endblock %}
+{% block content %}
+<script id="exam-data" type="application/json">{{ exam_json | safe }}</script>
+
+<main class="editor-shell">
+  <section class="exam-meta panel">
+    <div class="field grow">
+      <label>Tên đề</label>
+      <input id="exam-title" value="{{ exam.title if exam else '' }}" placeholder="Ví dụ: Kiểm tra giữa kỳ Toán 12">
+    </div>
+    <div class="field small">
+      <label>Thời gian</label>
+      <input id="exam-duration" type="number" min="1" value="{{ exam.duration_minutes if exam else 45 }}">
+    </div>
+    <label class="checkbox">
+      <input id="show-solutions" type="checkbox" {% if not exam or exam.show_solutions %}checked{% endif %}>
+      Hiện lời giải sau khi nộp
+    </label>
+  </section>
+
+  <section class="mode-tabs">
+    <button class="mode-tab active" data-mode="document">1. Document Mode</button>
+    <button class="mode-tab" data-mode="questions">2. Question Mode</button>
+  </section>
+
+  <section id="document-mode" class="mode-panel active">
+    <div class="document-toolbar panel">
+      <button data-cmd="bold"><b>B</b></button>
+      <button data-cmd="italic"><i>I</i></button>
+      <button data-cmd="insertUnorderedList">• Danh sách</button>
+      <button id="insert-table">▦ Bảng</button>
+      <button id="insert-image">🖼 Ảnh</button>
+      <button id="insert-math">∑ Công thức trực quan</button>
+      <label class="button file-button">Nhập Word/PDF/Ảnh
+        <input id="import-file" type="file" accept=".docx,.pdf,.png,.jpg,.jpeg,.webp,.tif,.tiff,.txt">
+      </label>
+      <button id="parse-document" class="primary">Tách câu hỏi bằng Parser</button>
+      <label class="button file-button primary" id="docx-questions-button">⬆ Upload từ file Word (docx)
+        <input id="import-docx-questions" type="file" accept=".docx">
+      </label>
+    </div>
+
+    <div id="paste-warning" class="paste-warning" hidden></div>
+    <div id="docx-import-status" class="paste-warning" hidden></div>
+
+    <div class="document-layout">
+      <aside class="document-help panel">
+        <h3>Cách sử dụng</h3>
+        <ol>
+          <li>Mở Word và sao chép toàn bộ đề.</li>
+          <li>Dán trực tiếp vào vùng soạn thảo.</li>
+          <li>Kiểm tra công thức, bảng và hình.</li>
+          <li>Bấm “Tách câu hỏi”.</li>
+        </ol>
+        <p class="hint">Mỗi công thức được lưu thành một block trong AST, không chỉ là văn bản thô.</p>
+      </aside>
+
+      <article class="document-page panel">
+        <div id="document-editor" class="document-editor" contenteditable="true" spellcheck="false">
+          <h1>ĐỀ KIỂM TRA</h1>
+          <p>Dán nội dung Word vào đây…</p>
+          <p><strong>PHẦN I. Trắc nghiệm nhiều lựa chọn</strong></p>
+          <p>Câu 1. Ví dụ câu hỏi.</p>
+          <p>A. Phương án A</p>
+          <p>B. Phương án B</p>
+          <p>C. Phương án C</p>
+          <p>D. Phương án D</p>
+        </div>
+      </article>
+
+      <aside class="ast-preview panel">
+        <h3>AST Preview</h3>
+        <pre id="ast-preview">{}</pre>
+      </aside>
+    </div>
+  </section>
+
+  <section id="questions-mode" class="mode-panel">
+    <div class="question-mode-layout">
+      <aside class="question-tree panel">
+        <div class="tree-header">
+          <h3>Cấu trúc đề</h3>
+          <button id="add-question">+ Câu</button>
+        </div>
+        <div id="question-tree-list"></div>
+      </aside>
+
+      <section class="question-workspace">
+        <div class="panel question-toolbar">
+          <button id="back-document">← Soạn thảo tự do</button>
+          <button id="save-exam" class="primary">Lưu đề</button>
+          <button id="publish-exam">Phát hành</button>
+          <span id="save-status"></span>
+        </div>
+        <div id="question-editor-list"></div>
+      </section>
+    </div>
+  </section>
+</main>
+
+<div id="math-dialog" class="dialog hidden">
+  <div class="dialog-card">
+    <div class="dialog-head">
+      <h3>Soạn công thức trực quan</h3>
+      <button class="dialog-close">×</button>
+    </div>
+    <math-field id="math-field" virtual-keyboard-mode="manual"></math-field>
+    <div class="math-presets">
+      <button data-latex="\frac{}{}">Phân số</button>
+      <button data-latex="\sqrt{}">Căn</button>
+      <button data-latex="{}^{}">Lũy thừa</button>
+      <button data-latex="{}_{}">Chỉ số dưới</button>
+      <button data-latex="\int_{}^{} \,d">Tích phân</button>
+      <button data-latex="\sum_{}^{}">Tổng</button>
+      <button data-latex="\begin{pmatrix} & \\ & \end{pmatrix}">Ma trận</button>
+    </div>
+    <div class="dialog-actions">
+      <button class="dialog-close">Hủy</button>
+      <button id="confirm-math" class="primary">Chèn công thức</button>
+    </div>
+  </div>
+</div>
+{% endblock %}

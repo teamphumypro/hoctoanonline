@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% block title %}Học Toán Online{% endblock %}</title>
+  <link rel="stylesheet" href="/static/app.css">
+  <script defer src="https://unpkg.com/mathlive"></script>
+  <script>
+    window.MathJax = {
+      startup: { typeset: false },
+      options: { renderActions: { addMenu: [] } }
+    };
+  </script>
+  <script defer id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/mml-chtml.js"></script>
+  <script defer src="/static/app.js"></script>
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">HỌC TOÁN ONLINE</a>
+    <span class="subtitle">Document Editor → AST → Exam Engine</span>
+  </header>
+  {% block content %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: hoctoanonline-editor-ast
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: DATABASE_URL
+        value: sqlite:////app/data/exam.db
+      - key: AI_GRADING_ENABLED
+        value: "false"
